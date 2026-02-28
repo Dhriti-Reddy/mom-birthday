@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Forever Person 💖</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pink: #f7c5d0;
+        --deep-pink: #e8789a;
+        --blush: #fde8ee;
+        --gold: #c9935a;
+        --gold-light: #f0d4a8;
+        --cream: #fdf6f0;
+        --text-dark: #2d1a1a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      /* ---- SECTIONS ---- */
+      .section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 24px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* ---- SECTION 1 - Soft Opening ---- */
+      #s1 {
+        background: var(--cream);
+      }
+      #s1::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, #f7c5d044 0%, transparent 70%);
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      .hey-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(4rem, 18vw, 10rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--text-dark);
+        opacity: 0;
+        animation: fadeUp 1.4s ease 0.4s forwards;
+        letter-spacing: -2px;
+      }
+      .scroll-hint {
+        margin-top: 40px;
+        opacity: 0;
+        animation: fadeUp 1s ease 2s forwards;
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .scroll-hint span {
+        display: block;
+        animation: bounce 1.5s infinite;
+        font-size: 1.4rem;
+        margin-top: 8px;
+      }
+
+      /* ---- SECTION 2 - Suspense ---- */
+      #s2 {
+        background: linear-gradient(160deg, #fde8ee 0%, #fdf6f0 100%);
+      }
+      .suspense-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.8rem, 6vw, 4rem);
+        font-weight: 400;
+        line-height: 1.3;
+        max-width: 700px;
+        color: var(--text-dark);
+      }
+
+      /* ---- SECTION 3 - Playful Reveal ---- */
+      #s3 {
+        background: var(--cream);
+      }
+      .baddie-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 7vw, 5rem);
+        font-weight: 600;
+        line-height: 1.2;
+        max-width: 800px;
+        color: var(--text-dark);
+      }
+      .baddie-highlight {
+        color: var(--deep-pink);
+        font-style: italic;
+        display: inline-block;
+      }
+      .sparkles-container {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+      }
+      .sparkle {
+        position: absolute;
+        font-size: 1.5rem;
+        animation: sparkleFloat 3s ease-in-out infinite;
+        opacity: 0;
+      }
+
+      /* ---- SECTION 4 - Main Birthday ---- */
+      #s4 {
+        background: linear-gradient(
+          135deg,
+          #2d1a1a 0%,
+          #4a1a2e 50%,
+          #2d1a1a 100%
+        );
+        position: relative;
+      }
+      .hb-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.5rem, 8vw, 6rem);
+        font-weight: 600;
+        color: #fff;
+        text-shadow: 0 0 40px rgba(247, 197, 208, 0.6);
+        z-index: 2;
+        position: relative;
+      }
+      .hb-sub {
+        font-size: clamp(1.1rem, 3vw, 1.6rem);
+        color: var(--gold-light);
+        margin-top: 16px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        z-index: 2;
+        position: relative;
+      }
+      canvas#fireworks {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      /* ---- SECTION 5 - Emotional Core ---- */
+      #s5 {
+        background: var(--blush);
+        flex-direction: column;
+        gap: 0;
+        padding: 80px 24px;
+      }
+      .emo-intro {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1rem, 3vw, 1.3rem);
+        font-style: italic;
+        color: var(--gold);
+        letter-spacing: 2px;
+        margin-bottom: 60px;
+        text-transform: uppercase;
+      }
+      .emo-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 600px;
+      }
+      .emo-line {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.8rem, 6vw, 3.5rem);
+        font-weight: 300;
+        line-height: 1.2;
+        color: var(--text-dark);
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .emo-line.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .emo-line em {
+        font-style: italic;
+        color: var(--deep-pink);
+      }
+
+      /* ---- SECTION 6 - Photos ---- */
+      #s6 {
+        background: var(--cream);
+        flex-direction: column;
+        padding: 80px 24px;
+        min-height: auto;
+      }
+      .gallery-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        font-weight: 400;
+        font-style: italic;
+        color: var(--text-dark);
+        margin-bottom: 16px;
+      }
+      .gallery-sub {
+        font-size: 0.85rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 56px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+        width: 100%;
+        padding: 0 8%;
+      }
+      .photo-card {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #000;
+        height: 480px;
+        cursor: pointer;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .photo-card.portrait {
+        height: 480px;
+      }
+      .photo-card.portrait img {
+        object-position: center 20%;
+      }
+      .photo-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 20px 60px rgba(232, 120, 154, 0.25);
+      }
+      .photo-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 20px;
+      }
+      .photo-placeholder .icon {
+        font-size: 2.5rem;
+      }
+      .photo-placeholder .label {
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-dark);
+        opacity: 0.6;
+      }
+      .photo-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(45, 26, 26, 0.7));
+        color: #fff;
+        padding: 20px 14px 14px;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+      }
+      /* For real photos */
+      .photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo-easter-egg {
+        position: absolute;
+        inset: 0;
+        background: rgba(45, 26, 26, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        border-radius: 12px;
+      }
+      .photo-card:hover .photo-easter-egg {
+        opacity: 1;
+      }
+      .photo-easter-egg p {
+        color: #fff;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      /* ---- SECTION 7 - Interactive Ending ---- */
+      #s7 {
+        background: linear-gradient(160deg, #fde8ee 0%, #fdf6f0 100%);
+        flex-direction: column;
+      }
+      .q-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.6rem, 5vw, 3rem);
+        font-weight: 400;
+        max-width: 600px;
+        line-height: 1.3;
+        margin-bottom: 50px;
+      }
+      .buttons-wrapper {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        position: relative;
+        min-height: 80px;
+      }
+      .btn-yes,
+      .btn-no {
+        padding: 16px 40px;
+        border: none;
+        border-radius: 100px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        letter-spacing: 1px;
+      }
+      .btn-yes {
+        background: linear-gradient(135deg, var(--deep-pink), var(--gold));
+        color: #fff;
+        box-shadow: 0 8px 30px rgba(232, 120, 154, 0.4);
+      }
+      .btn-yes:hover {
+        transform: scale(1.06);
+        box-shadow: 0 12px 40px rgba(232, 120, 154, 0.5);
+      }
+      .btn-no {
+        background: #fff;
+        color: var(--text-dark);
+        border: 1.5px solid var(--pink);
+        position: absolute;
+      }
+      .final-msg {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        animation: fadeUp 0.8s ease forwards;
+      }
+      .final-msg.show {
+        display: flex;
+      }
+      .final-msg .big {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        font-style: italic;
+        color: var(--text-dark);
+      }
+      .final-msg .small {
+        font-size: 0.9rem;
+        color: var(--gold);
+        letter-spacing: 2px;
+      }
+
+      /* ---- CONFETTI ---- */
+      #confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+        display: none;
+      }
+
+      /* ---- DECORATIVE ---- */
+      .divider {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 20px auto;
+      }
+
+      /* ---- ANIMATIONS ---- */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(8px);
+        }
+      }
+      @keyframes sparkleFloat {
+        0% {
+          opacity: 0;
+          transform: translateY(0) scale(0.5) rotate(0deg);
+        }
+        30% {
+          opacity: 1;
+        }
+        70% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-80px) scale(1.2) rotate(360deg);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- SECTION 1: Soft Opening -->
+    <section class="section" id="s1">
+      <p class="hey-text">Hey…</p>
+      <p class="scroll-hint">keep scrolling <span>↓</span></p>
+    </section>
+
+    <!-- SECTION 2: Suspense -->
+    <section class="section" id="s2">
+      <p class="suspense-text reveal">
+        Something is special today. Do you know what it is?
+      </p>
+      <div class="divider" style="margin-top: 40px"></div>
+    </section>
+
+    <!-- SECTION 3: Playful Reveal -->
+    <section class="section" id="s3">
+      <div class="sparkles-container" id="sparkles"></div>
+      <p class="baddie-text reveal">
+        It's <span class="baddie-highlight">you</span>, you absolute
+        <span class="baddie-highlight">baddie.</span> ✨
+      </p>
+    </section>
+
+    <!-- SECTION 4: Main Birthday Moment -->
+    <section class="section" id="s4">
+      <canvas id="fireworks"></canvas>
+      <h1 class="hb-text reveal">Happy Birthday, Momsie 💖</h1>
+      <p class="hb-sub reveal">The one. The only. The legend.</p>
+    </section>
+
+    <!-- SECTION 5: Emotional Core -->
+    <section class="section" id="s5">
+      <p class="emo-intro reveal">A few things I need you to know</p>
+      <div class="emo-lines">
+        <p class="emo-line">You are my <em>safest place.</em></p>
+        <p class="emo-line">My <em>biggest strength.</em></p>
+        <p class="emo-line">My <em>loudest supporter.</em></p>
+        <p class="emo-line">My <em>home.</em></p>
+        <p
+          class="emo-line"
+          style="font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 600"
+        >
+          My <em>Momzilla.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Photo Gallery -->
+    <section class="section" id="s6">
+      <h2 class="gallery-title reveal">
+        Proof that you've always been iconic.
+      </h2>
+      <p class="gallery-sub reveal">a photo album ✦</p>
+      <div class="gallery-grid reveal">
+        <!-- PHOTO 1 -->
+        <div class="photo-card" data-secret="My favourite memory with you 🌸">
+          <img src="photo2.jpeg" alt="Memory 1" />
+          <div class="photo-caption">The original iconic era</div>
+          <div class="photo-easter-egg">
+            <p>My favourite memory with you 🌸</p>
+          </div>
+        </div>
+
+        <!-- PHOTO 2 -->
+        <div class="photo-card" data-secret="You make every room brighter 💛">
+          <img src="photo1.jpeg" alt="Family moment" />
+          <div class="photo-caption">Us, always 💛</div>
+          <div class="photo-easter-egg">
+            <p>You make every room brighter 💛</p>
+          </div>
+        </div>
+
+        <!-- PHOTO 3 -->
+        <div
+          class="photo-card"
+          data-secret="Your laugh is my favourite sound 🎶"
+        >
+          <img src="photo3.jpeg" alt="Candid moment" />
+          <div class="photo-caption">The real you — the best you</div>
+          <div class="photo-easter-egg">
+            <p>Your laugh is my favourite sound 🎶</p>
+          </div>
+        </div>
+
+        <!-- PHOTO 4 -->
+        <div
+          class="photo-card portrait"
+          data-secret="I'd choose you in every lifetime 🌙"
+        >
+          <img src="photo4.jpeg" alt="Throwback" />
+          <div class="photo-caption">A throwback to legend in the making</div>
+          <div class="photo-easter-egg">
+            <p>I'd choose you in every lifetime 🌙</p>
+          </div>
+        </div>
+      </div>
+      <p
+        class="reveal"
+        style="
+          margin-top: 28px;
+          font-size: 0.75rem;
+          letter-spacing: 2px;
+          color: var(--gold);
+          text-transform: uppercase;
+        "
+      >
+        hover on photos for a little secret 🤫
+      </p>
+    </section>
+
+    <!-- SECTION 7: Interactive Ending -->
+    <section class="section" id="s7">
+      <p class="q-text reveal">
+        Will you always be my favourite person in the whole world?
+      </p>
+
+      <div class="buttons-wrapper" id="btn-area">
+        <button class="btn-yes" id="btn-yes">YES 💖</button>
+        <button class="btn-no" id="btn-no" style="top: 0; right: 0">
+          NO 😡
+        </button>
+      </div>
+
+      <div class="final-msg" id="final-msg" style="margin-top: 40px">
+        <p class="big">Correct answer.</p>
+        <div class="divider"></div>
+        <p class="small">Happy Birthday, Mo. Love ya</p>
+        <p style="font-size: 2rem; margin-top: 8px">💖✨💖</p>
+      </div>
+    </section>
+
+    <script>
+      // ---- SCROLL REVEAL ----
+      const revealEls = document.querySelectorAll(".reveal, .emo-line");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      // ---- SPARKLES ----
+      const sparkleContainer = document.getElementById("sparkles");
+      const sparkleChars = ["✦", "✧", "⋆", "✨", "💫", "❋", "✿"];
+      function createSparkle() {
+        const s = document.createElement("span");
+        s.className = "sparkle";
+        s.textContent =
+          sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 80 + 10 + "%";
+        s.style.animationDelay = Math.random() * 2 + "s";
+        s.style.animationDuration = 2 + Math.random() * 2 + "s";
+        s.style.fontSize = 0.8 + Math.random() * 1.5 + "rem";
+        sparkleContainer.appendChild(s);
+        setTimeout(() => s.remove(), 4000);
+      }
+      setInterval(createSparkle, 300);
+
+      // ---- FIREWORKS ----
+      const fw = document.getElementById("fireworks");
+      const ctx = fw.getContext("2d");
+      let particles = [];
+
+      function resizeFW() {
+        fw.width = fw.offsetWidth;
+        fw.height = fw.offsetHeight;
+      }
+      resizeFW();
+      window.addEventListener("resize", resizeFW);
+
+      function randomColor() {
+        const colors = [
+          "#f7c5d0",
+          "#e8789a",
+          "#f0d4a8",
+          "#c9935a",
+          "#fff",
+          "#fde8ee",
+          "#ffb3c6",
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      function launchFirework() {
+        const x = Math.random() * fw.width;
+        const y = Math.random() * fw.height * 0.6;
+        const count = 40 + Math.floor(Math.random() * 20);
+        for (let i = 0; i < count; i++) {
+          const angle = ((Math.PI * 2) / count) * i;
+          const speed = 2 + Math.random() * 4;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: randomColor(),
+            size: 2 + Math.random() * 2,
+          });
+        }
+      }
+
+      function animateFW() {
+        ctx.clearRect(0, 0, fw.width, fw.height);
+        particles = particles.filter((p) => p.alpha > 0.01);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy + 0.05;
+          p.vy += 0.04;
+          p.vx *= 0.98;
+          p.alpha -= 0.015;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle =
+            p.color +
+            Math.floor(p.alpha * 255)
+              .toString(16)
+              .padStart(2, "0");
+          ctx.fill();
+        });
+        requestAnimationFrame(animateFW);
+      }
+      animateFW();
+
+      // Launch fireworks when section 4 is visible
+      const s4 = document.getElementById("s4");
+      let fwInterval = null;
+      const fwObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              if (!fwInterval) {
+                fwInterval = setInterval(launchFirework, 600);
+                setTimeout(() => launchFirework(), 100);
+              }
+            } else {
+              if (fwInterval) {
+                clearInterval(fwInterval);
+                fwInterval = null;
+              }
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+      fwObserver.observe(s4);
+
+      // ---- MOVING NO BUTTON ----
+      const btnNo = document.getElementById("btn-no");
+      const btnArea = document.getElementById("btn-area");
+      let noMoved = false;
+
+      btnNo.addEventListener("mouseover", moveNoBtn);
+      btnNo.addEventListener("touchstart", moveNoBtn, { passive: true });
+
+      function moveNoBtn() {
+        const areaRect = btnArea.getBoundingClientRect();
+        const max = 140;
+        const rx = (Math.random() - 0.5) * max * 2;
+        const ry = (Math.random() - 0.5) * max * 2;
+        btnNo.style.transform = `translate(${rx}px, ${ry}px)`;
+        btnNo.style.transition = "transform 0.3s ease";
+      }
+
+      // ---- YES BUTTON ----
+      document.getElementById("btn-yes").addEventListener("click", () => {
+        document.getElementById("btn-area").style.display = "none";
+        document.getElementById("final-msg").classList.add("show");
+        startConfetti();
+        setTimeout(stopConfetti, 5000);
+      });
+
+      // ---- CONFETTI ----
+      const confCanvas = document.getElementById("confetti-canvas");
+      const confCtx = confCanvas.getContext("2d");
+      let confPieces = [];
+      let confRunning = false;
+
+      function startConfetti() {
+        confCanvas.style.display = "block";
+        confCanvas.width = window.innerWidth;
+        confCanvas.height = window.innerHeight;
+        confRunning = true;
+        confPieces = [];
+        for (let i = 0; i < 120; i++) {
+          confPieces.push({
+            x: Math.random() * confCanvas.width,
+            y: -20 - Math.random() * 200,
+            w: 8 + Math.random() * 8,
+            h: 4 + Math.random() * 4,
+            color: [
+              "#f7c5d0",
+              "#e8789a",
+              "#f0d4a8",
+              "#c9935a",
+              "#fde8ee",
+              "#d4a0b5",
+            ][Math.floor(Math.random() * 6)],
+            vx: (Math.random() - 0.5) * 3,
+            vy: 2 + Math.random() * 3,
+            rot: Math.random() * 360,
+            rotV: (Math.random() - 0.5) * 6,
+          });
+        }
+        animateConf();
+      }
+
+      function animateConf() {
+        if (!confRunning) return;
+        confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+        confPieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.rotV;
+          confCtx.save();
+          confCtx.translate(p.x, p.y);
+          confCtx.rotate((p.rot * Math.PI) / 180);
+          confCtx.fillStyle = p.color;
+          confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confCtx.restore();
+        });
+        confPieces = confPieces.filter((p) => p.y < confCanvas.height + 40);
+        if (confPieces.length > 0) requestAnimationFrame(animateConf);
+        else confCanvas.style.display = "none";
+      }
+
+      function stopConfetti() {
+        confRunning = false;
+      }
+    </script>
+  </body>
+</html>
